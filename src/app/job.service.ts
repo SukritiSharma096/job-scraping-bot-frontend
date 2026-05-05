@@ -1,6 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { environment } from 'src/environments/environment.prod';
+// import { environment } from 'src/environments/environment';
 
 export interface Job {
   id: number;
@@ -18,7 +20,7 @@ export interface Job {
 })
 export class JobService {
 
-  private baseUrl = 'http://localhost:8080/api/jobs';
+private baseUrl = `${environment.apiUrl}/api/jobs`;
 
   constructor(private http: HttpClient) {}
 
