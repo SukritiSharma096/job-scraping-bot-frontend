@@ -1,0 +1,124 @@
+<div class="container">
+
+  <div class="page-header">
+    <h1>Browse Jobs</h1>
+    <p>Search real-time listings from Indeed & Naukri</p>
+  </div>
+
+  <div class="search-panel">
+
+    <div class="search-row">
+
+      <div class="input-wrap keyword-field">
+        <span class="input-icon">🔍</span>
+        <input
+          class="native-input"
+          [(ngModel)]="keyword"
+          placeholder="Job keyword e.g. Frontend Developer"
+        >
+      </div>
+
+      <div class="input-wrap site-field">
+        <span class="input-icon">🌐</span>
+        <select class="native-select" [(ngModel)]="site">
+          <option value="indeed">Indeed</option>
+          <option value="naukri">Naukri</option>
+        </select>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn-search" (click)="search()">⚡ Scrape Jobs</button>
+        <button class="btn-all" (click)="loadAll()">All Jobs</button>
+      </div>
+
+    </div>
+
+    <div class="filter-row">
+
+      <div class="input-wrap filter-wrap">
+        <span class="input-icon">🌐</span>
+        <select class="native-select" [(ngModel)]="filterSource" (ngModelChange)="applyFilters()">
+          <option value="">All Sources</option>
+          <option *ngFor="let src of allSources" [value]="src">{{ src }}</option>
+        </select>
+      </div>
+
+      <div class="input-wrap filter-wrap">
+        <span class="input-icon">📍</span>
+        <select class="native-select" [(ngModel)]="filterLocation" (ngModelChange)="applyFilters()">
+          <option value="">All Locations</option>
+          <option *ngFor="let loc of allLocations" [value]="loc">{{ loc }}</option>
+        </select>
+      </div>
+
+      <div class="input-wrap filter-wrap">
+        <span class="input-icon">💼</span>
+        <select class="native-select" [(ngModel)]="filterTitle" (ngModelChange)="applyFilters()">
+          <option value="">All Job Titles</option>
+          <option *ngFor="let k of allKeywords" [value]="k">{{ k }}</option>
+        </select>
+      </div>
+
+      <button class="clear-btn-box" *ngIf="filterSource || filterLocation || filterTitle" (click)="clearFilter()">
+        ✕ Clear
+      </button>
+
+    </div>
+
+  </div>
+
+  <div class="result-meta" *ngIf="jobs.length > 0">
+    <span>Showing <strong>{{ paginatedJobs.length }}</strong> of <strong>{{ filteredJobs.length }}</strong> jobs</span>
+  </div>
+
+  <div class="empty-state" *ngIf="jobs.length === 0">
+    <div class="empty-icon">🔍</div>
+    <h3>No jobs yet</h3>
+    <p>Use the search bar above to scrape jobs from Indeed or Naukri</p>
+  </div>
+
+  <div class="empty-state" *ngIf="jobs.length > 0 && filteredJobs.length === 0">
+    <div class="empty-icon">🚫</div>
+    <h3>No results found</h3>
+    <p>Try a different filter</p>
+  </div>
+
+  <div class="job-list">
+    <div class="job-card" *ngFor="let job of paginatedJobs">
+
+      <div class="job-card-header">
+        <div class="job-info">
+          <h3>{{ job.title }}</h3>
+          <span class="company">{{ job.company }}</span>
+        </div>
+        <span class="source-badge" [ngClass]="job.source?.toLowerCase()">
+          {{ job.source }}
+        </span>
+      </div>
+
+      <div class="job-meta">
+        <span>📍 {{ job.location || 'N/A' }}</span>
+      </div>
+
+      <p class="job-desc">{{ job.description | slice:0:150 }}…</p>
+
+      <div class="job-actions">
+        <a class="btn-view" [href]="job.jobUrl" target="_blank">🔗 View Job</a>
+        <a class="btn-apply" [href]="job.applyLink" target="_blank">Apply Now →</a>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="pagination" *ngIf="totalPages() > 1">
+    <button class="page-arrow" [disabled]="currentPage === 1" (click)="setPage(currentPage - 1)">‹</button>
+    <button
+      *ngFor="let p of getPages()"
+      class="page-btn"
+      [class.active]="p === currentPage"
+      (click)="setPage(p)"
+    >{{ p }}</button>
+    <button class="page-arrow" [disabled]="currentPage === totalPages()" (click)="setPage(currentPage + 1)">›</button>
+  </div>
+
+</div>

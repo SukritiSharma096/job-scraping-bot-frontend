@@ -1,0 +1,64 @@
+<div class="dashboard">
+
+  <section class="hero">
+    <div class="hero-badge">✨ Live Job Scraping</div>
+    <h1>Find Your <span class="highlight">Dream Job</span><br>Across All Platforms</h1>
+    <p>Scrape real-time listings from Indeed & Naukri — filtered, fast, and in one place.</p>
+
+    <div class="hero-actions">
+      <button mat-raised-button class="btn-primary" routerLink="/jobs">
+        Browse Jobs
+        <mat-icon>arrow_forward</mat-icon>
+      </button>
+      <button mat-stroked-button class="btn-outline" routerLink="/jobs">
+        View All Listings
+      </button>
+    </div>
+  </section>
+
+  <div class="stats-row" *ngIf="totalJobs > 0">
+    <div class="stat-chip">
+      <mat-icon>work_outline</mat-icon>
+      <span><strong>{{ totalJobs }}</strong> Jobs Found</span>
+    </div>
+    <div class="stat-chip" *ngFor="let src of objectKeys(sources)">
+      <mat-icon>public</mat-icon>
+      <span><strong>{{ sources[src] }}</strong> from {{ src }}</span>
+    </div>
+  </div>
+
+  <section class="features">
+    <div class="feature-card">
+      <div class="card-icon blue">
+        <mat-icon>search</mat-icon>
+      </div>
+      <h3>Smart Search</h3>
+      <p>Search by keyword across Indeed and Naukri simultaneously</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="card-icon purple">
+        <mat-icon>filter_alt</mat-icon>
+      </div>
+      <h3>Unified Filters</h3>
+      <p>Filter by location, source, company — all in one smart bar</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="card-icon teal">
+        <mat-icon>speed</mat-icon>
+      </div>
+      <h3>Fast Scraping</h3>
+      <p>Real-time results powered by backend automation</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="card-icon orange">
+        <mat-icon>bookmarks</mat-icon>
+      </div>
+      <h3>Instant Apply</h3>
+      <p>Direct apply links — no extra clicks, no wasted time</p>
+    </div>
+  </section>
+
+</div>
